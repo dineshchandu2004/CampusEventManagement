@@ -1,0 +1,54 @@
+### Use with VS Code REST Client or just read to see payloads
+
+POST http://localhost:8000/init-db
+Content-Type: application/json
+
+{}
+
+### Create College
+POST http://localhost:8000/colleges
+Content-Type: application/json
+
+{"name":"Alpha College"}
+
+### Create Student
+POST http://localhost:8000/students
+Content-Type: application/json
+
+{"college_id":1,"name":"Alice","email":"alice@example.edu"}
+
+### Create Event
+POST http://localhost:8000/events
+Content-Type: application/json
+
+{"college_id":1,"title":"Intro to AI","event_type":"Workshop","starts_at":"2025-09-10T10:00:00","ends_at":"2025-09-10T14:00:00","capacity":100}
+
+### Register
+POST http://localhost:8000/register
+Content-Type: application/json
+
+{"event_id":1,"student_id":1}
+
+### Check-in
+POST http://localhost:8000/attendance/checkin
+Content-Type: application/json
+
+{"event_id":1,"student_id":1}
+
+### Feedback
+POST http://localhost:8000/feedback
+Content-Type: application/json
+
+{"event_id":1,"student_id":1,"rating":5,"comment":"Great!"}
+
+### Reports
+GET http://localhost:8000/reports/event-popularity?college_id=1
+
+### Event metrics
+GET http://localhost:8000/reports/event-metrics?event_id=1
+
+### Student participation
+GET http://localhost:8000/reports/student-participation?college_id=1
+
+### Top active students
+GET http://localhost:8000/reports/top-active-students?college_id=1&limit=3
